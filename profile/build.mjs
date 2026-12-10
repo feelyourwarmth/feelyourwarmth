@@ -338,7 +338,7 @@ function shell(theme) {
     ['wm', 'niri 26.04'],
   ]
   let css = '@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.blink{animation:blink 1s steps(1) infinite}'
-  let body = `${header('05','shell')}<rect class="ln" x="32.5" y="60.5" width="815" height="330" rx="6" stroke-opacity=".35"/><text class="m dim" x="440" y="80" text-anchor="middle">terminal  ~</text><line class="hair" x1="33" x2="847" y1="92.5" y2="92.5"/><text class="m" x="56" y="122" font-size="13">feel<tspan class="sig">@nixos</tspan><tspan class="dim"> ~ </tspan></text>${chevron(cmdX - 12,118)}`
+  let body = `${header('05','shell')}<rect class="ln" x="32.5" y="60.5" width="815" height="330" rx="6" stroke-opacity=".35"/><text class="m dim" x="440" y="80" text-anchor="middle">kitty  ~</text><line class="hair" x1="33" x2="847" y1="92.5" y2="92.5"/><text class="m" x="56" y="122" font-size="13">feel<tspan class="sig">@nixos</tspan><tspan class="dim"> ~ </tspan></text>${chevron(cmdX - 12,118)}`
   ;[...cmd].forEach((ch,i)=>{ css += appear(`type${i}`,0.06+i*0.025,0.92,DUR); body += `<text class="m type${i}" x="${r(cmdX+monoW(i,13),1)}" y="122" font-size="13" opacity="0">${ch}</text>` })
   css += appear('logo',0.34,0.92,DUR)
   body += '<g class="logo" opacity="0"><text class="d" x="58" y="224" font-size="62">約</text><text class="d sig" x="122" y="224" font-size="62">知</text></g>'
