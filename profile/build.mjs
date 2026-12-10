@@ -331,7 +331,7 @@ function shell(theme) {
   const cmdX = 56 + monoW(prompt.length, 13) + 8
   const out = [
     ['os', 'NixOS 27.05 (Axolotl)'],
-    ['kernel', 'Linux 7.3.6'],
+    ['kernel', 'Linux 7.3.7'],
     ['cpu', 'Ryzen 5 5600 @ 4.70 GHz'],
     ['gpu', 'RTX 3060 12 GB @ 1965 MHz'],
     ['memory', '32 GB DDR4 @ 3200 MHz'],
