@@ -155,7 +155,7 @@ function layers(theme) {
 const WORK = [
   { name: 'Ryoku-on-NixOS', href: 'https://github.com/Ryoku-dev/Ryoku-on-NixOS', device: 'upstream', desc: 'Ryoku-on-NixOS: The official declarative NixOS port of Ryoku, with native modules, packaging, installer work, compositor integration and NixOS-specific runtime bridges.' },
   { name: 'Ryostore', href: 'https://github.com/Ryoku-dev/ryostore', device: 'store', desc: 'Ryostore: Store for Ryoku bar styles and add-ons. Sidebar buttons wired to the surfaces the shell actually serves.' },
-  { name: 'Valen', href: 'https://github.com/dodo986/valen', device: 'ryoku', desc: 'Valen: Cross-platform music player for Linux, Windows and Android, with Spotify, YouTube Music, SoundCloud and local sources in one queue.' },
+  { name: 'Valen', href: 'https://github.com/dodo986/valen', device: 'valen', desc: 'Valen: Cross-platform music player for Linux, Windows and Android, with Spotify, YouTube Music, SoundCloud and local sources in one queue.' },
   { name: 'NixOS', device: 'nix', desc: 'NixOS: My current NixOS configuration: declarative system setup, niri desktop work, and whatever I break while making it mine.' },
 ]
 
@@ -174,6 +174,16 @@ const DEVICES = {
       css: '@keyframes strip{0%,12%{transform:none}24%,38%{transform:translateX(-104px)}50%,64%{transform:translateX(-208px)}76%,88%{transform:translateX(-104px)}100%{transform:none}}.strip{animation:strip 9s cubic-bezier(.6,0,.2,1) infinite}@keyframes drawer{0%,12%,100%{transform:scaleX(0)}26%,70%{transform:scaleX(1)}84%{transform:scaleX(0)}}.drawer{transform-box:fill-box;transform-origin:right;animation:drawer 9s cubic-bezier(.2,.8,.2,1) infinite}',
       body: `${monitor()}<line class="hair" x1="1" x2="207" y1="11.5" y2="11.5"/><clipPath id="ryscr"><rect x="4" y="14" width="200" height="90"/></clipPath><g clip-path="url(#ryscr)"><g class="strip">${windows}</g><g class="drawer"><rect x="140" y="17" width="61" height="84" rx="8" fill="${SIGNAL}" fill-opacity=".15"/><rect class="ln" x="147.5" y="27.5" width="45" height="9" rx="4.5"/><rect class="ln" x="147.5" y="43.5" width="45" height="22" rx="5"/><rect class="ln" x="147.5" y="72.5" width="45" height="20" rx="5"/></g></g><rect x="8.5" y="18.5" width="94" height="82" rx="3" fill="none" stroke="${SIGNAL}" stroke-width="1.4"/>`,
     }
+  },
+  valen() {
+    const eq = [14, 20, 10, 18, 12, 22, 9]
+    const css = '@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}.eq{transform-box:fill-box;transform-origin:50% 100%;animation:eq 1.1s ease-in-out infinite}@keyframes prog{0%{transform:scaleX(.08)}100%{transform:scaleX(1)}}.prog{transform-box:fill-box;transform-origin:left;animation:prog 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.spin{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}'
+    let body = `${monitor()}<text class="m" x="10" y="18" font-size="7.5">VALEN</text><text class="m sig" x="198" y="18" text-anchor="end" font-size="6.5">NOW PLAYING</text><line class="hair" x1="1" x2="207" y1="24.5" y2="24.5"/><rect class="fill" x="12.5" y="31.5" width="41" height="41" rx="5" fill-opacity=".08"/><rect class="ln" x="12.5" y="31.5" width="41" height="41" rx="5"/><g class="spin"><circle cx="33" cy="52" r="13" fill="none" stroke="${SIGNAL}" stroke-width="1" stroke-dasharray="3 3"/><circle cx="33" cy="52" r="3.5" fill="${SIGNAL}" fill-opacity=".85"/></g><rect class="fill" x="64" y="35" width="78" height="4" rx="2" fill-opacity=".42"/><rect class="fill" x="64" y="43" width="52" height="3" rx="1.5" fill-opacity=".2"/>`
+    eq.forEach((h, i) => {
+      body += `<rect class="${i % 2 ? 'eq' : 'fill eq'}" x="${147 + i * 7}" y="${58 - h}" width="3" height="${h}" rx="1.5" ${i % 2 ? `fill="${SIGNAL}" fill-opacity=".75"` : 'fill-opacity=".35"'} style="animation-delay:-${r(i * 0.17, 2)}s"/>`
+    })
+    body += `<text class="m dim" x="12" y="77" font-size="6">1:24</text><text class="m dim" x="196" y="77" text-anchor="end" font-size="6">3:58</text><rect class="fill" x="12" y="82" width="184" height="2" rx="1" fill-opacity=".13"/><rect class="prog" x="12" y="82" width="184" height="2" rx="1" fill="${SIGNAL}"/><rect class="fill" x="92" y="92" width="1.5" height="8" fill-opacity=".55"/><path class="fill" d="M97 92l-5 4 5 4z" fill-opacity=".55"/><circle cx="104" cy="96" r="6" fill="none" stroke="${SIGNAL}" stroke-width="1.3"/><path d="M102.5 92.5l6 3.5-6 3.5z" fill="${SIGNAL}"/><path class="fill" d="M111 92l5 4-5 4z" fill-opacity=".55"/><rect class="fill" x="116.5" y="92" width="1.5" height="8" fill-opacity=".55"/>`
+    return { css, body }
   },
   why() {
     const cmd = 'why :8080'
