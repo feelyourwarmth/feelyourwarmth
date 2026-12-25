@@ -155,7 +155,7 @@ function layers(theme) {
 const WORK = [
   { name: 'Ryoku-on-NixOS', href: 'https://github.com/Ryoku-dev/Ryoku-on-NixOS', device: 'upstream', desc: 'Ryoku-on-NixOS: The official declarative NixOS port of Ryoku, with native modules, packaging, installer work, compositor integration and NixOS-specific runtime bridges.' },
   { name: 'Ryostore', href: 'https://github.com/Ryoku-dev/ryostore', device: 'store', desc: 'Ryostore: Store for Ryoku bar styles and add-ons. Sidebar buttons wired to the surfaces the shell actually serves.' },
-  { name: 'Nind', device: 'ryoku', desc: 'Nind: Opinionated Niri + Noctalia dotfiles for Arch Linux, with an automated installer that turns a minimal system into a complete desktop.' },
+  { name: 'Valen', href: 'https://github.com/dodo986/valen', device: 'ryoku', desc: 'Valen: Cross-platform music player for Linux, Windows and Android, with Spotify, YouTube Music, SoundCloud and local sources in one queue.' },
   { name: 'NixOS', device: 'nix', desc: 'NixOS: My current NixOS configuration: declarative system setup, niri desktop work, and whatever I break while making it mine.' },
 ]
 
